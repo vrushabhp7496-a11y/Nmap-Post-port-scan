@@ -52,8 +52,62 @@
   2. To check exact latency
   3. To check which router is dropping packet
   4. To check if any firewall is blocking path
-  5. Network mapping 
-- 
+  5. Network mapping
+
+---
+
+4. Script :
+- Script is piece of code designed to execute the specific task
+- Nmap contains default scripts upto 600.
+- we can choose script according to our case of use.
+- command for scripting is : nmap --script <script-name> <target>
+- Nmap scripts are designed gor tasks like brute force,infornmation leak or to detect vulnerability.
+- Every script is designed for specific purpose
+- i have added types od scripts and their explaniation in table below
+
+---
+
+# 🧩 Nmap Scripting Engine (NSE) – Complete Categories Guide
+
+
+---
+
+## 📋 Complete NSE Categories Table
+
+| Category | What It Does | When to Use | Example Script |
+|----------|--------------|-------------|----------------|
+| **`auth`** | Authentication-related weaknesses (default credentials, anonymous access) | Checking if services have weak or default authentication | `http-auth`, `mysql-empty-password` |
+| **`broadcast`** | Sends broadcast probes to discover hosts on local network | Discovering devices without scanning each IP individually | `broadcast-dhcp-discover`, `broadcast-ping` |
+| **`brute`** | Brute-force attacks (username/password guessing) | Testing weak passwords on SSH, FTP, HTTP, etc. | `ssh-brute`, `http-form-brute`, `ftp-brute` |
+| **`default`** | Safe, commonly used scripts (runs with `-sC` flag) | Quick reconnaissance without risky operations | `smb-os-discovery`, `ssh-hostkey` |
+| **`discovery`** | Finds hidden services, databases, and network information | Discovering additional attack surface | `smb-enum-shares`, `dns-zone-transfer` |
+| **`dos`** | Checks for Denial of Service vulnerabilities | Identifying services that can be crashed | `smb-flood`, `http-slowloris-check` |
+| **`exploit`** | Actively exploits vulnerabilities | Gaining access (use only in authorized labs) | `eternalblue-ms17-010`, `http-shellshock` |
+| **`external`** | Uses external services (Shodan, VirusTotal, whois) | Gathering OSINT data about the target | `whois`, `http-google-email` |
+| **`fuzzer`** | Sends random/unexpected input to find crashes | Finding input validation bugs | `dns-fuzz`, `http-unsafe-output-escaping` |
+| **`intrusive`** | Aggressive scripts that may crash or harm the target | Deep testing (only in your own lab) | `http-form-brute`, `http-enum` |
+| **`malware`** | Checks for malware infections or backdoors | Detecting compromised systems | `smb-check-vulns`, `http-malware-host` |
+| **`safe`** | Non-intrusive scripts – no risk of crashing the target | Scanning production environments | `ssh-hostkey`, `ssl-cert` |
+| **`version`** | Improves service version detection (`-sV`) | Getting accurate software versions | `ssl-enum-ciphers`, `skypev2-version` |
+| **`vuln`** | Detects known vulnerabilities (CVEs) | Identifying unpatched systems | `smb-vuln-ms17-010`, `http-vuln-*` |
+
+---
+
+## 🛠️ Most Important Scripts (Must-Know)
+
+| Script Name | Category | Port | Purpose |
+|-------------|----------|------|---------|
+| `smb-vuln-ms17-010` | vuln | 445 | EternalBlue vulnerability check |
+| `smb-enum-shares` | discovery | 445 | List Windows SMB shares |
+| `smb-os-discovery` | default | 445 | Detect Windows OS version |
+| `ssh-brute` | brute | 22 | SSH password brute force |
+| `http-enum` | discovery | 80,443 | Find hidden web directories |
+| `http-vuln-*` | vuln | 80,443 | Web vulnerability detection |
+| `ssl-enum-ciphers` | version | 443 | Enumerate SSL/TLS ciphers |
+| `dns-brute` | brute | 53 | DNS subdomain brute force |
+| `whois` | external | 43 | Domain ownership information |
+
+---
   
 
   
